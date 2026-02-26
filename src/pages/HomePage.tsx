@@ -37,7 +37,6 @@ const HomePage = () => {
       timestamp: "Just now",
       isLiked: false,
     };
-    setPosts([post, ...prev => prev]);
     setPosts((prev) => [post, ...prev]);
     setNewPost("");
     setShowCompose(false);
