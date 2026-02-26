@@ -1,0 +1,140 @@
+import { Post, Proposal, Announcement } from "@/types";
+
+export const COUNTRIES = [
+  { name: "Nigeria", code: "NG", states: [
+    { name: "Lagos", lgas: ["Ikeja", "Surulere", "Eti-Osa", "Alimosho", "Kosofe", "Mushin", "Oshodi-Isolo", "Agege", "Ifako-Ijaiye", "Amuwo-Odofin"] },
+    { name: "Abuja FCT", lgas: ["Abaji", "Bwari", "Gwagwalada", "Kuje", "Kwali", "Municipal"] },
+    { name: "Kano", lgas: ["Dala", "Fagge", "Gwale", "Kano Municipal", "Nassarawa", "Tarauni", "Ungogo"] },
+    { name: "Rivers", lgas: ["Port Harcourt", "Obio-Akpor", "Eleme", "Ikwerre", "Oyigbo", "Ogu-Bolo"] },
+    { name: "Oyo", lgas: ["Ibadan North", "Ibadan South-West", "Ibadan North-East", "Akinyele", "Egbeda", "Lagelu"] },
+    { name: "Kaduna", lgas: ["Kaduna North", "Kaduna South", "Chikun", "Igabi", "Zaria", "Sabon Gari"] },
+    { name: "Enugu", lgas: ["Enugu East", "Enugu North", "Enugu South", "Nsukka", "Udi", "Igbo-Eze North"] },
+    { name: "Delta", lgas: ["Warri South", "Uvwie", "Oshimili South", "Sapele", "Ethiope East", "Ughelli North"] },
+  ]},
+  { name: "Ghana", code: "GH", states: [
+    { name: "Greater Accra", lgas: ["Accra Metropolitan", "Tema Metropolitan", "Ga East", "Ga West"] },
+    { name: "Ashanti", lgas: ["Kumasi Metropolitan", "Obuasi Municipal", "Ejisu-Juaben"] },
+  ]},
+  { name: "Kenya", code: "KE", states: [
+    { name: "Nairobi", lgas: ["Westlands", "Langata", "Dagoretti", "Kasarani"] },
+    { name: "Mombasa", lgas: ["Mvita", "Nyali", "Changamwe", "Kisauni"] },
+  ]},
+  { name: "South Africa", code: "ZA", states: [
+    { name: "Gauteng", lgas: ["Johannesburg", "Pretoria", "Ekurhuleni", "Sedibeng"] },
+    { name: "Western Cape", lgas: ["Cape Town", "Stellenbosch", "Drakenstein"] },
+  ]},
+];
+
+export const MOCK_POSTS: Post[] = [
+  {
+    id: "1",
+    author: "Amina Bello",
+    authorAvatar: "AB",
+    content: "The new road construction project in Ikeja is progressing well! Happy to see our tax money at work. Let's keep pushing for transparency in all government projects. 🏗️",
+    likes: 142,
+    comments: 38,
+    shares: 12,
+    timestamp: "2h ago",
+    isLiked: false,
+  },
+  {
+    id: "2",
+    author: "Chidi Okonkwo",
+    authorAvatar: "CO",
+    content: "Just submitted a proposal for improved waste management in Surulere. We need 500 more signatures to push this forward. Join the conversation! ♻️",
+    likes: 89,
+    comments: 24,
+    shares: 45,
+    timestamp: "4h ago",
+    isLiked: true,
+  },
+  {
+    id: "3",
+    author: "Fatima Yusuf",
+    authorAvatar: "FY",
+    content: "Attended the town hall meeting today. Great discussions on education funding. Our leaders need to hear more from us. Democracy works when we participate! 🗳️",
+    likes: 256,
+    comments: 67,
+    shares: 31,
+    timestamp: "6h ago",
+    isLiked: false,
+  },
+];
+
+export const MOCK_PROPOSALS: Proposal[] = [
+  {
+    id: "1",
+    title: "Community Solar Power Initiative",
+    description: "Proposal to install solar panels in 50 public buildings across the state to reduce electricity costs and promote clean energy.",
+    author: "Green Energy Coalition",
+    status: "active",
+    votesFor: 3420,
+    votesAgainst: 580,
+    totalVotes: 4000,
+    deadline: "Mar 15, 2026",
+    category: "Energy",
+  },
+  {
+    id: "2",
+    title: "Digital Literacy Program for Youth",
+    description: "Establish free coding bootcamps and digital skills training centers in every local government area.",
+    author: "TechForward NGO",
+    status: "active",
+    votesFor: 5100,
+    votesAgainst: 200,
+    totalVotes: 5300,
+    deadline: "Mar 20, 2026",
+    category: "Education",
+  },
+  {
+    id: "3",
+    title: "Clean Water Access Act",
+    description: "Mandate provision of clean drinking water to all communities within 2 years through borehole installations.",
+    author: "WaterAid Alliance",
+    status: "pending",
+    votesFor: 0,
+    votesAgainst: 0,
+    totalVotes: 0,
+    deadline: "Apr 1, 2026",
+    category: "Health",
+  },
+];
+
+export const MOCK_ANNOUNCEMENTS: Announcement[] = [
+  {
+    id: "1",
+    title: "New Minimum Wage Implementation",
+    content: "The Federal Government announces the commencement of the new minimum wage structure effective April 1, 2026. All employers are required to comply.",
+    source: "Federal Ministry of Labour",
+    level: "national",
+    date: "Feb 25, 2026",
+    isRead: false,
+  },
+  {
+    id: "2",
+    title: "State Budget 2026 Approved",
+    content: "The Lagos State House of Assembly has approved the 2026 budget of ₦2.5 trillion focused on infrastructure, education, and healthcare.",
+    source: "Lagos State Government",
+    level: "state",
+    date: "Feb 24, 2026",
+    isRead: false,
+  },
+  {
+    id: "3",
+    title: "Census Registration Deadline Extended",
+    content: "The National Population Commission has extended the deadline for census registration to March 31, 2026. Citizens are encouraged to register.",
+    source: "National Population Commission",
+    level: "national",
+    date: "Feb 23, 2026",
+    isRead: true,
+  },
+  {
+    id: "4",
+    title: "Free Healthcare Initiative Launch",
+    content: "State government launches free maternal and child healthcare program across all primary health centers in the state.",
+    source: "State Ministry of Health",
+    level: "state",
+    date: "Feb 22, 2026",
+    isRead: true,
+  },
+];
