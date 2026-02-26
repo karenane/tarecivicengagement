@@ -1,0 +1,45 @@
+export interface UserProfile {
+  name: string;
+  country: string;
+  state: string;
+  lga: string;
+  avatar?: string;
+  joinedDate: string;
+}
+
+export interface Post {
+  id: string;
+  author: string;
+  authorAvatar: string;
+  content: string;
+  mediaType?: 'image' | 'video' | 'document';
+  mediaUrl?: string;
+  likes: number;
+  comments: number;
+  shares: number;
+  timestamp: string;
+  isLiked?: boolean;
+}
+
+export interface Proposal {
+  id: string;
+  title: string;
+  description: string;
+  author: string;
+  status: 'active' | 'closed' | 'pending';
+  votesFor: number;
+  votesAgainst: number;
+  totalVotes: number;
+  deadline: string;
+  category: string;
+}
+
+export interface Announcement {
+  id: string;
+  title: string;
+  content: string;
+  source: string;
+  level: 'national' | 'state';
+  date: string;
+  isRead?: boolean;
+}
