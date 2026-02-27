@@ -27,6 +27,22 @@ export const COUNTRIES = [
 
 export const MOCK_POSTS: Post[] = [
   {
+    id: "v1",
+    author: "Kemi Adeyemi",
+    authorAvatar: "KA",
+    content: "🔍 VERIFICATION: Visited the new Ikeja road construction site today. Work is actively ongoing — 3 excavators on site, drainage being laid on both sides. This matches the government's Phase 2 timeline. Attaching photos and video evidence below.",
+    likes: 312,
+    comments: 87,
+    shares: 145,
+    timestamp: "1h ago",
+    isLiked: false,
+    type: "verification",
+    level: "state",
+    verificationStatus: "verified",
+    mediaType: "image",
+    mediaUrl: "/images/splash-2.png",
+  },
+  {
     id: "1",
     author: "Amina Bello",
     authorAvatar: "AB",
@@ -36,6 +52,8 @@ export const MOCK_POSTS: Post[] = [
     shares: 12,
     timestamp: "2h ago",
     isLiked: false,
+    type: "regular",
+    level: "state",
   },
   {
     id: "2",
@@ -47,6 +65,8 @@ export const MOCK_POSTS: Post[] = [
     shares: 45,
     timestamp: "4h ago",
     isLiked: true,
+    type: "regular",
+    level: "local",
   },
   {
     id: "3",
@@ -58,6 +78,23 @@ export const MOCK_POSTS: Post[] = [
     shares: 31,
     timestamp: "6h ago",
     isLiked: false,
+    type: "regular",
+    level: "national",
+  },
+  {
+    id: "v2",
+    author: "Emeka Nwosu",
+    authorAvatar: "EN",
+    content: "🔍 VERIFICATION: The free healthcare center in Surulere announced by the State Ministry is NOT yet operational despite the launch date passing 2 weeks ago. Building is complete but no staff or equipment seen. Video walkthrough attached.",
+    likes: 478,
+    comments: 156,
+    shares: 230,
+    timestamp: "8h ago",
+    isLiked: false,
+    type: "verification",
+    level: "state",
+    verificationStatus: "disputed",
+    mediaType: "video",
   },
 ];
 
