@@ -60,8 +60,12 @@ export default {
           foreground: "hsl(var(--warning-foreground))",
         },
         "civic-gold": {
-          DEFAULT: "hsl(var(--civic-gold))",
-          foreground: "hsl(var(--civic-gold-foreground))",
+          DEFAULT: "hsl(var(--tare-gold))",
+          foreground: "hsl(var(--tare-gold-foreground))",
+        },
+        "tare-emerald": {
+          DEFAULT: "hsl(var(--tare-emerald))",
+          foreground: "hsl(var(--tare-emerald-foreground))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
