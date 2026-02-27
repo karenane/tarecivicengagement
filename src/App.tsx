@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AppProvider, useApp } from "@/context/AppContext";
+import SplashScreen from "./pages/SplashScreen";
 import Onboarding from "./pages/Onboarding";
 import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
@@ -20,7 +21,12 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 };
 
 const AppRoutes = () => {
-  const { isOnboarded } = useApp();
+  const { isOnboarded, hasSplashed, setHasSplashed } = useApp();
+
+  if (!hasSplashed) {
+    return <SplashScreen onComplete={() => setHasSplashed(true)} />;
+  }
+
   return (
     <Routes>
       <Route path="/" element={isOnboarded ? <Navigate to="/home" replace /> : <Onboarding />} />

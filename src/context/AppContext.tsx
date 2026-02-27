@@ -6,6 +6,8 @@ interface AppContextType {
   setUser: (user: UserProfile | null) => void;
   isOnboarded: boolean;
   setIsOnboarded: (v: boolean) => void;
+  hasSplashed: boolean;
+  setHasSplashed: (v: boolean) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -13,9 +15,10 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [isOnboarded, setIsOnboarded] = useState(false);
+  const [hasSplashed, setHasSplashed] = useState(false);
 
   return (
-    <AppContext.Provider value={{ user, setUser, isOnboarded, setIsOnboarded }}>
+    <AppContext.Provider value={{ user, setUser, isOnboarded, setIsOnboarded, hasSplashed, setHasSplashed }}>
       {children}
     </AppContext.Provider>
   );

@@ -19,6 +19,9 @@ export interface Post {
   shares: number;
   timestamp: string;
   isLiked?: boolean;
+  type?: 'regular' | 'verification';
+  level?: 'national' | 'state' | 'local';
+  verificationStatus?: 'verified' | 'pending' | 'disputed';
 }
 
 export interface Proposal {
