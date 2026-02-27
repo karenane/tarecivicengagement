@@ -2,14 +2,26 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { MOCK_PROPOSALS } from "@/data/mockData";
 import { Proposal } from "@/types";
-import { Check, X, Clock, Plus, ChevronRight, Shield } from "lucide-react";
+import { Check, X, Clock, Plus, ChevronRight, Shield, AlertTriangle } from "lucide-react";
 import BottomNav from "@/components/BottomNav";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const OngoingPage = () => {
   const [proposals, setProposals] = useState<Proposal[]>(MOCK_PROPOSALS);
   const [votedIds, setVotedIds] = useState<Set<string>>(new Set());
+  const [confirmAgainst, setConfirmAgainst] = useState<string | null>(null);
+  const [reason, setReason] = useState("");
 
   const handleVote = (id: string, voteFor: boolean) => {
     if (votedIds.has(id)) return;
@@ -28,6 +40,19 @@ const OngoingPage = () => {
     );
   };
 
+  const handleVoteAgainstClick = (id: string) => {
+    setReason("");
+    setConfirmAgainst(id);
+  };
+
+  const handleConfirmAgainst = () => {
+    if (confirmAgainst && reason.trim().length >= 10) {
+      handleVote(confirmAgainst, false);
+      setConfirmAgainst(null);
+      setReason("");
+    }
+  };
+
   const getStatusStyle = (status: string) => {
     switch (status) {
       case "active": return "bg-secondary/10 text-secondary";
@@ -39,7 +64,6 @@ const OngoingPage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      {/* Header */}
       <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border">
         <div className="px-4 py-3 flex items-center justify-between">
           <h1 className="text-lg font-bold text-foreground">Ongoing</h1>
@@ -49,7 +73,6 @@ const OngoingPage = () => {
         </div>
       </div>
 
-      {/* Verification Banner */}
       <div className="px-4 pt-3">
         <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
@@ -63,7 +86,6 @@ const OngoingPage = () => {
         </div>
       </div>
 
-      {/* Proposals */}
       <div className="px-4 mt-4 space-y-3">
         <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Active Proposals</h3>
         {proposals.map((proposal, i) => {
@@ -90,7 +112,6 @@ const OngoingPage = () => {
               <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{proposal.description}</p>
               <span className="text-[10px] bg-muted text-muted-foreground px-2 py-0.5 rounded-full">{proposal.category}</span>
 
-              {/* Voting */}
               {proposal.status === "active" && (
                 <div className="mt-4">
                   <div className="flex items-center justify-between text-xs mb-1.5">
@@ -112,7 +133,7 @@ const OngoingPage = () => {
                         size="sm"
                         variant="outline"
                         className="flex-1 rounded-xl text-xs gap-1"
-                        onClick={() => handleVote(proposal.id, false)}
+                        onClick={() => handleVoteAgainstClick(proposal.id)}
                       >
                         <X size={14} /> Vote Against
                       </Button>
@@ -126,6 +147,42 @@ const OngoingPage = () => {
           );
         })}
       </div>
+
+      {/* Vote Against Confirmation Dialog */}
+      <AlertDialog open={!!confirmAgainst} onOpenChange={(open) => !open && setConfirmAgainst(null)}>
+        <AlertDialogContent className="max-w-[90vw] rounded-2xl">
+          <AlertDialogHeader>
+            <div className="mx-auto w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center mb-2">
+              <AlertTriangle size={24} className="text-destructive" />
+            </div>
+            <AlertDialogTitle className="text-center">Vote Against This Project?</AlertDialogTitle>
+            <AlertDialogDescription className="text-center">
+              Voting against a development project affects your community. Please provide a valid reason (at least 10 characters) so your feedback can be reviewed constructively.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="mt-2">
+            <textarea
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              placeholder="Why are you voting against this project? (e.g., budget concerns, environmental impact, better alternatives exist...)"
+              className="w-full min-h-[100px] rounded-xl border border-border bg-muted/50 p-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+            />
+            <p className={`text-[10px] mt-1 ${reason.trim().length >= 10 ? 'text-secondary' : 'text-muted-foreground'}`}>
+              {reason.trim().length}/10 characters minimum
+            </p>
+          </div>
+          <AlertDialogFooter className="flex-row gap-2">
+            <AlertDialogCancel className="flex-1 rounded-xl mt-0">Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleConfirmAgainst}
+              disabled={reason.trim().length < 10}
+              className="flex-1 rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50"
+            >
+              Submit Vote Against
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <BottomNav />
     </div>

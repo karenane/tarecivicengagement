@@ -61,8 +61,9 @@ const SplashScreen = ({ onComplete }: Props) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">
-                Tare
+              <img src="/images/tare-logo.png" alt="Taré" className="h-10 mb-1" />
+              <p className="text-xs font-medium text-muted-foreground tracking-wide">
+                Development Reimagined
               </p>
               <h1 className="text-3xl font-bold text-foreground leading-tight">
                 {slides[current].title}
