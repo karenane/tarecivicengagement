@@ -34,7 +34,7 @@ const SplashScreen = ({ onComplete }: Props) => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col relative overflow-hidden">
+    <div className="min-h-screen bg-foreground flex flex-col relative overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
@@ -44,31 +44,38 @@ const SplashScreen = ({ onComplete }: Props) => {
           transition={{ duration: 0.5 }}
           className="flex-1 flex flex-col"
         >
-          {/* Image */}
-          <div className="relative h-[55vh] overflow-hidden">
+          {/* Full-bleed image with dark overlay */}
+          <div className="relative h-[60vh] overflow-hidden">
             <img
               src={slides[current].image}
               alt={slides[current].title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-[hsl(var(--foreground))]" />
           </div>
 
-          {/* Content */}
-          <div className="flex-1 px-6 pt-6 flex flex-col">
+          {/* Content over dark background */}
+          <div className="flex-1 px-6 -mt-4 flex flex-col relative z-10">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
             >
-              <img src="/images/tare-logo.png" alt="Taré" className="h-10 mb-1" />
-              <p className="text-xs font-medium text-muted-foreground tracking-wide">
-                Development Reimagined
-              </p>
-              <h1 className="text-3xl font-bold text-foreground leading-tight">
+              <div className="flex items-center gap-3 mb-4">
+                <img src="/images/tare-logo.png" alt="Taré" className="h-10 rounded-lg" />
+                <div>
+                  <h2 className="text-lg font-bold text-white leading-none" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                    Taré
+                  </h2>
+                  <p className="text-[10px] font-medium text-white/50 tracking-widest uppercase">
+                    Development Reimagined
+                  </p>
+                </div>
+              </div>
+              <h1 className="text-4xl font-bold text-white leading-tight tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                 {slides[current].title}
               </h1>
-              <p className="text-muted-foreground mt-3 leading-relaxed">
+              <p className="text-white/60 mt-3 leading-relaxed text-[15px]">
                 {slides[current].subtitle}
               </p>
             </motion.div>
@@ -77,14 +84,14 @@ const SplashScreen = ({ onComplete }: Props) => {
       </AnimatePresence>
 
       {/* Bottom controls */}
-      <div className="px-6 pb-10 pt-4 flex items-center justify-between">
+      <div className="px-6 pb-10 pt-4 flex items-center justify-between relative z-20">
         {/* Dots */}
         <div className="flex gap-2">
           {slides.map((_, i) => (
             <div
               key={i}
               className={`h-2 rounded-full transition-all duration-300 ${
-                i === current ? "w-8 bg-primary" : "w-2 bg-muted"
+                i === current ? "w-8 bg-primary" : "w-2 bg-white/20"
               }`}
             />
           ))}
@@ -94,7 +101,7 @@ const SplashScreen = ({ onComplete }: Props) => {
           {current < 2 && (
             <button
               onClick={onComplete}
-              className="text-sm text-muted-foreground font-medium"
+              className="text-sm text-white/50 font-medium"
             >
               Skip
             </button>

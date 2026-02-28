@@ -1,10 +1,11 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Home, FileText, Bell, User, Vote } from "lucide-react";
+import { Home, Vote, Bell, User, Users } from "lucide-react";
 import { motion } from "framer-motion";
 
 const tabs = [
   { path: "/home", icon: Home, label: "Home" },
   { path: "/ongoing", icon: Vote, label: "Ongoing" },
+  { path: "/officials", icon: Users, label: "Officials" },
   { path: "/announcements", icon: Bell, label: "News" },
   { path: "/profile", icon: User, label: "Profile" },
 ];
@@ -14,7 +15,7 @@ const BottomNav = () => {
   const navigate = useNavigate();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border safe-bottom z-50">
+    <nav className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-lg border-t border-border safe-bottom z-50">
       <div className="flex items-center justify-around h-16 max-w-lg mx-auto">
         {tabs.map((tab) => {
           const isActive = location.pathname === tab.path;
@@ -32,11 +33,11 @@ const BottomNav = () => {
                 />
               )}
               <tab.icon
-                size={22}
+                size={20}
                 className={isActive ? "text-primary" : "text-muted-foreground"}
               />
               <span
-                className={`text-[10px] font-medium ${
+                className={`text-[9px] font-medium ${
                   isActive ? "text-primary" : "text-muted-foreground"
                 }`}
               >

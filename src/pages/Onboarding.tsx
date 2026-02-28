@@ -37,13 +37,7 @@ const Onboarding = () => {
     if (step < 3) {
       setStep(step + 1);
     } else {
-      setUser({
-        name,
-        country,
-        state,
-        lga,
-        joinedDate: new Date().toLocaleDateString(),
-      });
+      setUser({ name, country, state, lga, joinedDate: new Date().toLocaleDateString() });
       setIsOnboarded(true);
       navigate("/home");
     }
@@ -66,8 +60,17 @@ const Onboarding = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      {/* Top bar with logo */}
+      <div className="px-6 pt-8 pb-2 flex items-center gap-3">
+        <img src="/images/tare-logo.png" alt="Taré" className="h-8 rounded-md" />
+        <div>
+          <h2 className="text-sm font-bold text-foreground leading-none">Taré</h2>
+          <p className="text-[9px] text-muted-foreground tracking-widest uppercase">Development Reimagined</p>
+        </div>
+      </div>
+
       {/* Progress */}
-      <div className="px-6 pt-12 pb-4">
+      <div className="px-6 pt-4 pb-4">
         <div className="flex gap-2">
           {steps.map((_, i) => (
             <div
@@ -130,15 +133,9 @@ const Onboarding = () => {
                   {filteredCountries.map((c) => (
                     <button
                       key={c.code}
-                      onClick={() => {
-                        setCountry(c.name);
-                        setState("");
-                        setLga("");
-                      }}
+                      onClick={() => { setCountry(c.name); setState(""); setLga(""); }}
                       className={`w-full text-left px-4 py-3.5 rounded-xl transition-all ${
-                        country === c.name
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-card hover:bg-muted"
+                        country === c.name ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted"
                       }`}
                     >
                       <span className="font-medium">{c.name}</span>
@@ -153,14 +150,9 @@ const Onboarding = () => {
                 {selectedCountry.states.map((s) => (
                   <button
                     key={s.name}
-                    onClick={() => {
-                      setState(s.name);
-                      setLga("");
-                    }}
+                    onClick={() => { setState(s.name); setLga(""); }}
                     className={`w-full text-left px-4 py-3.5 rounded-xl transition-all ${
-                      state === s.name
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card hover:bg-muted"
+                      state === s.name ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted"
                     }`}
                   >
                     <span className="font-medium">{s.name}</span>
@@ -176,9 +168,7 @@ const Onboarding = () => {
                     key={l}
                     onClick={() => setLga(l)}
                     className={`w-full text-left px-4 py-3.5 rounded-xl transition-all ${
-                      lga === l
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card hover:bg-muted"
+                      lga === l ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted"
                     }`}
                   >
                     <span className="font-medium">{l}</span>

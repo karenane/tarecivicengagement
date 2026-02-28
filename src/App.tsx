@@ -10,6 +10,7 @@ import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
 import OngoingPage from "./pages/OngoingPage";
 import AnnouncementsPage from "./pages/AnnouncementsPage";
+import OfficialsPage from "./pages/OfficialsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ const AppRoutes = () => {
       <Route path="/home" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       <Route path="/ongoing" element={<ProtectedRoute><OngoingPage /></ProtectedRoute>} />
+      <Route path="/officials" element={<ProtectedRoute><OfficialsPage /></ProtectedRoute>} />
       <Route path="/announcements" element={<ProtectedRoute><AnnouncementsPage /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
