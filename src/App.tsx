@@ -34,6 +34,7 @@ const AppRoutes = () => {
       <Route path="/home" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       <Route path="/ongoing" element={<ProtectedRoute><OngoingPage /></ProtectedRoute>} />
+      <Route path="/officials" element={<ProtectedRoute><OfficialsPage /></ProtectedRoute>} />
       <Route path="/announcements" element={<ProtectedRoute><AnnouncementsPage /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
