@@ -5,9 +5,9 @@ import BottomNav from "@/components/BottomNav";
 import { useNavigate } from "react-router-dom";
 
 const recentActions = [
-  { icon: Vote, label: "Voted on Solar Power Initiative", time: "2 days ago", color: "text-primary" },
+  { icon: Vote, label: "Voted on Solar Power Initiative", time: "2 days ago", color: "text-secondary" },
   { icon: MessageSquare, label: "Engaged in Waste Management discussion", time: "4 days ago", color: "text-primary" },
-  { icon: FileText, label: "Submitted Youth Digital Literacy proposal", time: "1 week ago", color: "text-accent-foreground" },
+  { icon: FileText, label: "Submitted Youth Digital Literacy proposal", time: "1 week ago", color: "text-warning" },
 ];
 
 const settingsItems = [
@@ -32,16 +32,12 @@ const ProfilePage = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Header */}
-      <div className="bg-gradient-to-br from-primary to-primary/80 px-5 pt-12 pb-16 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+      <div className="bg-primary px-4 pt-12 pb-16 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/80" />
         <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-6">
-            <img src="/images/tare-logo.png" alt="Taré" className="h-7 rounded-md" />
-            <h1 className="text-lg font-bold text-primary-foreground">Profile</h1>
-          </div>
+          <h1 className="text-lg font-bold text-primary-foreground mb-6">Profile</h1>
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-primary-foreground text-xl font-bold backdrop-blur-sm">
+            <div className="w-16 h-16 rounded-2xl bg-primary-foreground/20 flex items-center justify-center text-primary-foreground text-xl font-bold">
               {initials}
             </div>
             <div>
@@ -60,8 +56,8 @@ const ProfilePage = () => {
       </div>
 
       {/* Stats */}
-      <div className="px-5 -mt-8 relative z-10">
-        <div className="glass-card-strong rounded-2xl p-4 grid grid-cols-3 gap-4">
+      <div className="px-4 -mt-8 relative z-10">
+        <div className="bg-card rounded-2xl border border-border p-4 grid grid-cols-3 gap-4">
           {[
             { value: "3", label: "Votes" },
             { value: "7", label: "Engaged" },
@@ -76,9 +72,9 @@ const ProfilePage = () => {
       </div>
 
       {/* Recent Actions */}
-      <div className="px-5 mt-6">
-        <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Recent Actions</h3>
-        <div className="glass-card-strong rounded-2xl overflow-hidden">
+      <div className="px-4 mt-6">
+        <h3 className="text-sm font-semibold text-foreground mb-3">Recent Actions</h3>
+        <div className="bg-card rounded-2xl border border-border overflow-hidden">
           {recentActions.map((action, i) => (
             <motion.div
               key={i}
@@ -87,7 +83,7 @@ const ProfilePage = () => {
               transition={{ delay: i * 0.1 }}
               className={`flex items-center gap-3 p-4 ${i < recentActions.length - 1 ? "border-b border-border" : ""}`}
             >
-              <div className={`w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center ${action.color}`}>
+              <div className={`w-9 h-9 rounded-xl bg-muted flex items-center justify-center ${action.color}`}>
                 <action.icon size={16} />
               </div>
               <div className="flex-1 min-w-0">
@@ -100,9 +96,9 @@ const ProfilePage = () => {
       </div>
 
       {/* Settings */}
-      <div className="px-5 mt-6">
-        <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Settings</h3>
-        <div className="glass-card-strong rounded-2xl overflow-hidden">
+      <div className="px-4 mt-6">
+        <h3 className="text-sm font-semibold text-foreground mb-3">Settings</h3>
+        <div className="bg-card rounded-2xl border border-border overflow-hidden">
           {settingsItems.map((item, i) => (
             <button
               key={i}
@@ -116,7 +112,7 @@ const ProfilePage = () => {
       </div>
 
       {/* Logout */}
-      <div className="px-5 mt-6 mb-4">
+      <div className="px-4 mt-6 mb-4">
         <button
           onClick={handleLogout}
           className="w-full flex items-center justify-center gap-2 p-4 rounded-2xl bg-destructive/10 text-destructive font-medium text-sm"

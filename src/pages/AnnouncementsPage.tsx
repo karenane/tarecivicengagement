@@ -13,17 +13,13 @@ const AnnouncementsPage = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Header */}
-      <div className="bg-gradient-to-br from-primary/5 via-background to-accent/5">
-        <div className="px-5 pt-12 pb-2">
-          <div className="flex items-center gap-3">
-            <img src="/images/tare-logo.png" alt="Taré" className="h-7 rounded-md" />
-            <div>
-              <h1 className="text-lg font-bold text-foreground">Announcements</h1>
-              <p className="text-[10px] text-muted-foreground tracking-wide uppercase">Official memorandums & updates</p>
-            </div>
-          </div>
+      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border">
+        <div className="px-4 py-3">
+          <h1 className="text-lg font-bold text-foreground">Announcements</h1>
+          <p className="text-xs text-muted-foreground">Official memorandums & updates</p>
         </div>
-        <div className="px-5 py-3 flex gap-2">
+        {/* Filter */}
+        <div className="px-4 pb-3 flex gap-2">
           {[
             { key: "all", label: "All", icon: Bell },
             { key: "national", label: "National", icon: Globe },
@@ -32,10 +28,10 @@ const AnnouncementsPage = () => {
             <button
               key={f.key}
               onClick={() => setFilter(f.key as typeof filter)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-all ${
                 filter === f.key
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "glass-card text-muted-foreground border-border"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground"
               }`}
             >
               <f.icon size={12} />
@@ -45,15 +41,16 @@ const AnnouncementsPage = () => {
         </div>
       </div>
 
-      <div className="px-5 mt-3 space-y-3">
+      {/* Announcements List */}
+      <div className="px-4 mt-3 space-y-3">
         {announcements.map((ann, i) => (
           <motion.div
             key={ann.id}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.06 }}
-            className={`glass-card-strong rounded-2xl p-4 ${
-              !ann.isRead ? "ring-1 ring-primary/20" : ""
+            className={`bg-card rounded-2xl border p-4 ${
+              !ann.isRead ? "border-primary/30" : "border-border"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -62,10 +59,10 @@ const AnnouncementsPage = () => {
               )}
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
+                  <span className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full ${
                     ann.level === "national"
                       ? "bg-primary/10 text-primary"
-                      : "bg-accent/20 text-accent-foreground"
+                      : "bg-secondary/10 text-secondary"
                   }`}>
                     {ann.level}
                   </span>
