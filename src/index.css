@@ -6,10 +6,10 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 140 25% 97%;
     --foreground: 150 25% 10%;
 
-    --card: 140 20% 97%;
+    --card: 140 30% 95%;
     --card-foreground: 150 25% 10%;
 
     --popover: 0 0% 100%;
@@ -18,10 +18,10 @@
     --primary: 145 63% 32%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 150 15% 92%;
+    --secondary: 150 15% 90%;
     --secondary-foreground: 150 25% 10%;
 
-    --muted: 140 10% 94%;
+    --muted: 140 15% 92%;
     --muted-foreground: 150 10% 45%;
 
     --accent: 43 96% 56%;
@@ -30,11 +30,11 @@
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 140 12% 89%;
-    --input: 140 12% 89%;
+    --border: 140 15% 88%;
+    --input: 140 15% 88%;
     --ring: 145 63% 32%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -54,6 +54,10 @@
     --tare-emerald-foreground: 0 0% 100%;
     --tare-gold: 43 96% 56%;
     --tare-gold-foreground: 150 25% 10%;
+
+    /* Glassmorphism tokens */
+    --glass: 140 30% 96% / 0.7;
+    --glass-border: 140 20% 90% / 0.5;
   }
 
   .dark {
@@ -84,6 +88,8 @@
     --sidebar-accent-foreground: 0 0% 97%;
     --sidebar-border: 150 15% 20%;
     --sidebar-ring: 145 63% 42%;
+    --glass: 150 20% 12% / 0.7;
+    --glass-border: 150 15% 22% / 0.5;
   }
 }
 
@@ -107,5 +113,21 @@
 @layer utilities {
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl border border-border/50 shadow-sm;
+  }
+
+  .glass-card-strong {
+    @apply bg-card/85 backdrop-blur-2xl border border-border/60 shadow-md;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
