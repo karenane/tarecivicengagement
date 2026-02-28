@@ -10,6 +10,7 @@ import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
 import OngoingPage from "./pages/OngoingPage";
 import AnnouncementsPage from "./pages/AnnouncementsPage";
+import OfficialsPage from "./pages/OfficialsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
