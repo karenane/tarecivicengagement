@@ -78,15 +78,18 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      {/* Header - Inspired by ClubHouse greeting style */}
+      {/* Header */}
       <div className="bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="px-5 pt-12 pb-4 flex items-center justify-between">
-          <div>
-            <p className="text-xs text-muted-foreground font-medium">Good Morning!</p>
-            <h1 className="text-xl font-bold text-foreground">{user?.name || "Citizen"}</h1>
+          <div className="flex items-center gap-3">
+            <img src="/images/tare-logo.png" alt="Taré" className="h-8 rounded-lg" />
+            <div>
+              <p className="text-xs text-muted-foreground font-medium">Good Morning!</p>
+              <h1 className="text-xl font-bold text-foreground">{user?.name || "Citizen"}</h1>
+            </div>
           </div>
           <div className="flex items-center gap-3">
-            <button className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center relative">
+            <button className="w-10 h-10 rounded-full glass-card flex items-center justify-center relative">
               <Bell size={18} className="text-muted-foreground" />
               <div className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-destructive rounded-full border-2 border-background" />
             </button>
@@ -96,11 +99,11 @@ const HomePage = () => {
           </div>
         </div>
 
-        {/* Community CTA Card - ClubHouse style */}
+        {/* Community CTA Card */}
         <div className="px-5 pb-4">
-          <div className="bg-gradient-to-r from-primary to-primary/80 rounded-2xl p-4 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-20 h-20 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+          <div className="bg-gradient-to-r from-primary to-primary/80 rounded-3xl p-5 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-2">
                 <div className="flex -space-x-2">
@@ -112,19 +115,19 @@ const HomePage = () => {
                 </div>
                 <span className="text-xs text-white/70 font-medium">+247 active</span>
               </div>
-              <p className="text-white font-semibold text-sm">Your community is talking</p>
+              <p className="text-white font-bold text-base">Your community is talking</p>
               <p className="text-white/60 text-xs mt-0.5">Join the conversation about local development</p>
               <button
                 onClick={() => setShowCompose(!showCompose)}
-                className="mt-3 bg-white text-primary font-semibold text-xs px-4 py-2 rounded-full"
+                className="mt-3 bg-white text-primary font-semibold text-xs px-5 py-2.5 rounded-full"
               >
-                Join
+                Join Discussion
               </button>
             </div>
           </div>
         </div>
 
-        {/* Filters - pill style */}
+        {/* Filters */}
         <div className="px-5 pb-3 flex gap-2 overflow-x-auto no-scrollbar">
           {filters.map((f) => (
             <button
@@ -133,7 +136,7 @@ const HomePage = () => {
               className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all whitespace-nowrap border ${
                 filter === f.key
                   ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card text-muted-foreground border-border hover:border-primary/30"
+                  : "glass-card text-muted-foreground border-border"
               }`}
             >
               <f.icon size={12} />
@@ -148,14 +151,14 @@ const HomePage = () => {
         <motion.div
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
-          className="bg-card border-b border-border"
+          className="border-b border-border"
         >
-          <div className="p-4 space-y-3">
+          <div className="p-5 space-y-3">
             <Textarea
               placeholder="Share your thoughts with the community..."
               value={newPost}
               onChange={(e) => setNewPost(e.target.value)}
-              className="min-h-[100px] bg-background resize-none rounded-xl"
+              className="min-h-[100px] bg-card resize-none rounded-2xl"
               autoFocus
             />
             <div className="flex items-center justify-between">
@@ -179,7 +182,7 @@ const HomePage = () => {
         <div className="px-5 py-3">
           <button
             onClick={() => setShowCompose(true)}
-            className="w-full bg-card rounded-2xl p-4 flex items-center gap-3 border border-border hover:border-primary/30 transition-colors"
+            className="w-full glass-card-strong rounded-2xl p-4 flex items-center gap-3"
           >
             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
               <Plus size={20} className="text-primary" />
@@ -203,13 +206,10 @@ const HomePage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
-            className={`bg-card rounded-2xl overflow-hidden border ${
-              post.type === "verification"
-                ? "border-primary/20"
-                : "border-border"
+            className={`glass-card-strong rounded-2xl overflow-hidden ${
+              post.type === "verification" ? "ring-1 ring-primary/20" : ""
             }`}
           >
-            {/* Verification header strip */}
             {post.type === "verification" && (
               <div className="bg-primary/5 px-4 py-2 flex items-center gap-2 border-b border-primary/10">
                 {getVerificationBadge(post)}
@@ -220,7 +220,6 @@ const HomePage = () => {
             )}
 
             <div className="p-4">
-              {/* Author */}
               <div className="flex items-center gap-3 mb-3">
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
                   post.type === "verification"
@@ -242,12 +241,10 @@ const HomePage = () => {
                 </div>
               </div>
 
-              {/* Content */}
               <p className="text-sm text-foreground leading-relaxed mb-3">{post.content}</p>
 
-              {/* Media */}
               {post.type === "verification" && post.mediaUrl && (
-                <div className="mb-3 rounded-xl overflow-hidden border border-border relative">
+                <div className="mb-3 rounded-2xl overflow-hidden border border-border relative">
                   <img src={post.mediaUrl} alt="Verification media" className="w-full h-48 object-cover" />
                   {post.mediaType === "video" && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/20">
@@ -260,7 +257,7 @@ const HomePage = () => {
               )}
 
               {post.type === "verification" && !post.mediaUrl && post.mediaType === "video" && (
-                <div className="mb-3 rounded-xl bg-muted h-48 flex items-center justify-center border border-border">
+                <div className="mb-3 rounded-2xl bg-muted h-48 flex items-center justify-center border border-border">
                   <div className="text-center">
                     <Video size={32} className="text-muted-foreground mx-auto mb-1" />
                     <p className="text-xs text-muted-foreground">Video evidence attached</p>
@@ -268,7 +265,6 @@ const HomePage = () => {
                 </div>
               )}
 
-              {/* Actions */}
               <div className="flex items-center gap-1 pt-3 border-t border-border">
                 <button
                   onClick={() => toggleLike(post.id)}
