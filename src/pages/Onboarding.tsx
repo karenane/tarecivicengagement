@@ -13,9 +13,7 @@ const onboardingSteps = ["auth", "name", "country", "state", "lga"] as const;
 const Onboarding = () => {
   const [authMode, setAuthMode] = useState<AuthMode>("signup");
   const [step, setStep] = useState(0);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
   const [country, setCountry] = useState("");
   const [state, setState] = useState("");
