@@ -8,19 +8,21 @@ const slides = [
     image: "/images/splash-1.png",
     title: "Bridge the Gap",
     subtitle: "Connecting citizens and government for transparent, accountable governance.",
-    accent: "from-primary/80 to-primary/40",
   },
   {
     image: "/images/splash-2.png",
     title: "Propose & Verify",
     subtitle: "Submit development projects and verify government-led initiatives in your community.",
-    accent: "from-accent/80 to-accent/40",
   },
   {
     image: "/images/splash-3.png",
     title: "Stay Informed",
     subtitle: "Access national updates, state memorandums, and real-time civic information.",
-    accent: "from-primary/80 to-accent/40",
+  },
+  {
+    image: "/images/splash-4.png",
+    title: "Know Your Leaders",
+    subtitle: "Access profiles of every government official — from ward leaders to the presidency.",
   },
 ];
 
