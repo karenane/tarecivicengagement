@@ -71,7 +71,7 @@ export const MOCK_POSTS: Post[] = [
     level: "state",
     verificationStatus: "verified",
     mediaType: "image",
-    mediaUrl: "/images/splash-2.png",
+    mediaUrl: "/images/verification-road.png",
   },
   {
     id: "1",
