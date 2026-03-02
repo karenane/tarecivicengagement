@@ -238,36 +238,8 @@ const HomePage = () => {
         )}
       </AnimatePresence>
 
-      {/* Community CTA Card - moved below compose */}
-      <div className="px-5 py-3">
-        <div className="bg-gradient-to-r from-primary to-primary/80 rounded-2xl p-5 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
-          <div className="relative z-10">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="flex -space-x-2">
-                {["ED", "RA", "OT"].map((a, i) => (
-                  <div key={i} className="w-7 h-7 rounded-full bg-white/20 border-2 border-primary flex items-center justify-center text-[9px] font-bold text-white">
-                    {a}
-                  </div>
-                ))}
-              </div>
-              <span className="text-xs text-white/70 font-medium">+247 active</span>
-            </div>
-            <p className="text-white font-bold text-base">Your community is talking</p>
-            <p className="text-white/60 text-xs mt-0.5">Join the conversation about local development</p>
-            <button
-              onClick={() => setShowCompose(true)}
-              className="mt-3 bg-white text-primary font-semibold text-xs px-5 py-2.5 rounded-full"
-            >
-              Join Discussion
-            </button>
-          </div>
-        </div>
-      </div>
-
       {/* Section header */}
-      <div className="px-5 pb-2 pt-1 flex items-center justify-between">
+      <div className="px-5 pb-2 pt-3 flex items-center justify-between">
         <h2 className="text-base font-bold text-foreground">Recent Activity</h2>
         <span className="text-xs text-muted-foreground">{filteredPosts.length} posts</span>
       </div>
