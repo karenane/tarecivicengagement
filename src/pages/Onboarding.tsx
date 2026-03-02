@@ -131,44 +131,26 @@ const Onboarding = () => {
 
                 <div className="space-y-4 flex-1">
                   <div>
-                    <label className="text-sm font-semibold text-foreground mb-2 block">Email</label>
+                    <label className="text-sm font-semibold text-foreground mb-2 block">Mobile Number</label>
                     <div className="relative">
-                      <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                      <Phone size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
                       <Input
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        type="tel"
+                        placeholder="+234 800 000 0000"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
                         className="h-14 pl-12 bg-card rounded-2xl border-border text-base"
                         autoFocus
                       />
                     </div>
+                    <p className="text-[11px] text-muted-foreground mt-2">We'll send you a verification code via SMS</p>
                   </div>
 
-                  <div>
-                    <label className="text-sm font-semibold text-foreground mb-2 block">Password</label>
-                    <div className="relative">
-                      <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Enter your password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="h-14 pl-12 pr-12 bg-card rounded-2xl border-border text-base"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground"
-                      >
-                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {authMode === "signin" && (
-                    <div className="text-right">
-                      <button className="text-sm font-semibold text-primary">Forgot Password?</button>
+                  {authMode === "signup" && (
+                    <div className="rounded-2xl bg-primary/5 border border-primary/10 p-4">
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        📧 To <span className="font-semibold text-foreground">vote</span> or <span className="font-semibold text-foreground">propose</span>, you'll verify your identity with an email address later.
+                      </p>
                     </div>
                   )}
 
