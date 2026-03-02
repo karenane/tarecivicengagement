@@ -109,7 +109,7 @@ const SplashScreen = ({ onComplete }: Props) => {
         </div>
 
         <div className="flex items-center gap-4">
-          {current < 2 && (
+          {current < lastIndex && (
             <button
               onClick={onComplete}
               className="text-sm text-white/30 font-medium hover:text-white/50 transition-colors"
