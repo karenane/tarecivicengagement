@@ -37,7 +37,7 @@ const Onboarding = () => {
   ) || [];
 
   const canProceed = () => {
-    if (step === 0) return email.includes("@") && password.length >= 6;
+    if (step === 0) return phone.replace(/\D/g, "").length >= 10;
     if (step === 1) return name.trim().length >= 2;
     if (step === 2) return country !== "";
     if (step === 3) return state !== "";
