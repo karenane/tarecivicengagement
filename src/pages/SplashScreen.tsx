@@ -33,8 +33,10 @@ interface Props {
 const SplashScreen = ({ onComplete }: Props) => {
   const [current, setCurrent] = useState(0);
 
+  const lastIndex = slides.length - 1;
+
   const next = () => {
-    if (current < 2) setCurrent(current + 1);
+    if (current < lastIndex) setCurrent(current + 1);
     else onComplete();
   };
 
