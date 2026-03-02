@@ -5,7 +5,7 @@ import { useApp } from "@/context/AppContext";
 import { COUNTRIES } from "@/data/mockData";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, ChevronLeft, MapPin, User, Globe, Building, Mail, Lock, Eye, EyeOff, Search, Check } from "lucide-react";
+import { ChevronRight, ChevronLeft, MapPin, User, Globe, Building, Phone, Search, Check } from "lucide-react";
 
 type AuthMode = "signin" | "signup";
 const onboardingSteps = ["auth", "name", "country", "state", "lga"] as const;
@@ -13,9 +13,7 @@ const onboardingSteps = ["auth", "name", "country", "state", "lga"] as const;
 const Onboarding = () => {
   const [authMode, setAuthMode] = useState<AuthMode>("signup");
   const [step, setStep] = useState(0);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
   const [country, setCountry] = useState("");
   const [state, setState] = useState("");
@@ -39,7 +37,7 @@ const Onboarding = () => {
   ) || [];
 
   const canProceed = () => {
-    if (step === 0) return email.includes("@") && password.length >= 6;
+    if (step === 0) return phone.replace(/\D/g, "").length >= 10;
     if (step === 1) return name.trim().length >= 2;
     if (step === 2) return country !== "";
     if (step === 3) return state !== "";
@@ -133,44 +131,26 @@ const Onboarding = () => {
 
                 <div className="space-y-4 flex-1">
                   <div>
-                    <label className="text-sm font-semibold text-foreground mb-2 block">Email</label>
+                    <label className="text-sm font-semibold text-foreground mb-2 block">Mobile Number</label>
                     <div className="relative">
-                      <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                      <Phone size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
                       <Input
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        type="tel"
+                        placeholder="+234 800 000 0000"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
                         className="h-14 pl-12 bg-card rounded-2xl border-border text-base"
                         autoFocus
                       />
                     </div>
+                    <p className="text-[11px] text-muted-foreground mt-2">We'll send you a verification code via SMS</p>
                   </div>
 
-                  <div>
-                    <label className="text-sm font-semibold text-foreground mb-2 block">Password</label>
-                    <div className="relative">
-                      <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Enter your password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="h-14 pl-12 pr-12 bg-card rounded-2xl border-border text-base"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground"
-                      >
-                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {authMode === "signin" && (
-                    <div className="text-right">
-                      <button className="text-sm font-semibold text-primary">Forgot Password?</button>
+                  {authMode === "signup" && (
+                    <div className="rounded-2xl bg-primary/5 border border-primary/10 p-4">
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        📧 To <span className="font-semibold text-foreground">vote</span> or <span className="font-semibold text-foreground">propose</span>, you'll verify your identity with an email address later.
+                      </p>
                     </div>
                   )}
 

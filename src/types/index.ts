@@ -42,7 +42,12 @@ export interface Announcement {
   title: string;
   content: string;
   source: string;
-  level: 'national' | 'state';
+  sourceAvatar?: string;
+  sourceRole?: string;
+  level: 'national' | 'state' | 'local';
   date: string;
   isRead?: boolean;
+  type?: 'memo' | 'message' | 'video' | 'campaign';
+  videoUrl?: string;
+  recipientCount?: number;
 }
