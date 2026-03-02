@@ -8,19 +8,21 @@ const slides = [
     image: "/images/splash-1.png",
     title: "Bridge the Gap",
     subtitle: "Connecting citizens and government for transparent, accountable governance.",
-    accent: "from-primary/80 to-primary/40",
   },
   {
     image: "/images/splash-2.png",
     title: "Propose & Verify",
     subtitle: "Submit development projects and verify government-led initiatives in your community.",
-    accent: "from-accent/80 to-accent/40",
   },
   {
     image: "/images/splash-3.png",
     title: "Stay Informed",
     subtitle: "Access national updates, state memorandums, and real-time civic information.",
-    accent: "from-primary/80 to-accent/40",
+  },
+  {
+    image: "/images/splash-4.png",
+    title: "Know Your Leaders",
+    subtitle: "Access profiles of every government official — from ward leaders to the presidency.",
   },
 ];
 
@@ -31,8 +33,10 @@ interface Props {
 const SplashScreen = ({ onComplete }: Props) => {
   const [current, setCurrent] = useState(0);
 
+  const lastIndex = slides.length - 1;
+
   const next = () => {
-    if (current < 2) setCurrent(current + 1);
+    if (current < lastIndex) setCurrent(current + 1);
     else onComplete();
   };
 
@@ -105,7 +109,7 @@ const SplashScreen = ({ onComplete }: Props) => {
         </div>
 
         <div className="flex items-center gap-4">
-          {current < 2 && (
+          {current < lastIndex && (
             <button
               onClick={onComplete}
               className="text-sm text-white/30 font-medium hover:text-white/50 transition-colors"
@@ -121,7 +125,7 @@ const SplashScreen = ({ onComplete }: Props) => {
               color: "white",
             }}
           >
-            {current === 2 ? "Get Started" : "Next"}
+            {current === lastIndex ? "Get Started" : "Next"}
             <ArrowRight size={16} />
           </button>
         </div>
