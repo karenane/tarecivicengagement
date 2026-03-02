@@ -125,7 +125,7 @@ const SplashScreen = ({ onComplete }: Props) => {
               color: "white",
             }}
           >
-            {current === 2 ? "Get Started" : "Next"}
+            {current === lastIndex ? "Get Started" : "Next"}
             <ArrowRight size={16} />
           </button>
         </div>
