@@ -5,7 +5,7 @@ import { useApp } from "@/context/AppContext";
 import { COUNTRIES } from "@/data/mockData";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, ChevronLeft, MapPin, User, Globe, Building, Mail, Lock, Eye, EyeOff, Search, Check } from "lucide-react";
+import { ChevronRight, ChevronLeft, MapPin, User, Globe, Building, Phone, Search, Check } from "lucide-react";
 
 type AuthMode = "signin" | "signup";
 const onboardingSteps = ["auth", "name", "country", "state", "lga"] as const;
