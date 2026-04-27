@@ -107,7 +107,6 @@ const HomePage = () => {
       <div className="bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="px-5 pt-12 pb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/images/tare-logo.png" alt="Taré" className="h-8 rounded-lg" />
             <div>
               <p className="text-xs text-muted-foreground font-medium">Good Morning!</p>
               <h1 className="text-xl font-bold text-foreground">{user?.name || "Citizen"}</h1>

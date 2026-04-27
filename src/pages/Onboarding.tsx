@@ -74,7 +74,6 @@ const Onboarding = () => {
     <div className="h-screen bg-background flex flex-col relative">
       {/* Top bar */}
       <div className="px-6 pt-8 pb-2 flex items-center gap-3 flex-shrink-0">
-        <img src="/images/tare-logo.png" alt="Taré" className="h-9 rounded-lg" />
         <div>
           <h2 className="text-base font-bold text-foreground leading-none">Taré</h2>
           <p className="text-[9px] text-muted-foreground tracking-widest uppercase">Development Reimagined</p>

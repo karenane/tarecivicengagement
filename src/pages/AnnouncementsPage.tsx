@@ -26,7 +26,6 @@ const AnnouncementsPage = () => {
       <div className="bg-gradient-to-br from-primary/5 via-background to-accent/5">
         <div className="px-5 pt-12 pb-2">
           <div className="flex items-center gap-3">
-            <img src="/images/tare-logo.png" alt="Taré" className="h-7 rounded-md" />
             <div>
               <h1 className="text-lg font-bold text-foreground">Communications</h1>
               <p className="text-[10px] text-muted-foreground tracking-wide uppercase">Official messages & announcements</p>

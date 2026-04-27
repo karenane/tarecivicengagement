@@ -67,7 +67,6 @@ const SplashScreen = ({ onComplete }: Props) => {
             
             {/* Logo at top */}
             <div className="absolute top-12 left-6 z-10">
-              <img src="/images/tare-logo.png" alt="Taré" className="h-10 rounded-xl" />
             </div>
           </div>
 

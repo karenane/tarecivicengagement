@@ -37,7 +37,6 @@ const ProfilePage = () => {
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
         <div className="relative z-10">
           <div className="flex items-center gap-3 mb-6">
-            <img src="/images/tare-logo.png" alt="Taré" className="h-7 rounded-md" />
             <h1 className="text-lg font-bold text-primary-foreground">Profile</h1>
           </div>
           <div className="flex items-center gap-4">
